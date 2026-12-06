@@ -6,10 +6,9 @@ import {
 import { createCameraView } from '../widgets/camera_view.js';
 
 export const title = '대시보드';
-// 스캔 · odom 은 센서 수신 빈도 · 끊김 경고에만, 모터 상태는 모터 · 전원 칸에 쓴다.
-// IMU (100 Hz) 는 구독하지 않는다: Pi 에서 대시보드만 열어도 코어를 크게 쓴다. 살아 있는지는 노드 표,
-// 값은 센서 화면에서 본다 (여기서는 '보지 않음')
-export const channels = ['camera/front', 'scan', 'odom', 'motors'];
+// 스캔 · odom · IMU 는 센서 수신 빈도 · 끊김 경고에만, 모터 상태는 모터 · 전원 칸에 쓴다.
+// IMU (100 Hz) 구독은 Pi CPU 를 더 쓰지만 처음부터 수신 상태가 보이도록 받는다
+export const channels = ['camera/front', 'scan', 'odom', 'imu', 'motors'];
 
 const FEATURES = [
 	{
